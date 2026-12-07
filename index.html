@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>7Tube — YouTube Analyzer</title>
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    // Mavzu sahifa chizilishidan oldin qo'llanadi (miltillamasligi uchun)
+    (function () {
+      try {
+        var th = localStorage.getItem('tl_theme');
+        var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp.colorScheme : null;
+        if (!th) th = tg || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = th;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <img class="logo" src="icon.svg" alt="7Tube" width="46" height="46">
+      <span class="brand-txt"><b><span class="b7">7</span>Tube</b><small data-i18n="appTagline"></small></span>
+    </a>
+
+    <form class="search" id="searchForm" autocomplete="off">
+      <span class="s-ic" id="searchIcon"></span>
+      <input id="searchInput" type="text" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="s-clear" id="searchClear" aria-label="clear"></button>
+      <button type="submit" class="s-btn"><span data-i18n="searchBtn"></span></button>
+    </form>
+
+    <div class="actions">
+      <button class="quota-pill" id="quotaBtn" type="button"></button>
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true"></button>
+        <div class="lang-menu" id="langMenu" role="menu"></div>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button"></button>
+      <button class="icon-btn" id="keyBtn" type="button"></button>
+    </div>
+  </header>
+
+  <div id="announce" hidden></div>
+
+  <main id="app"></main>
+
+  <div class="modal" id="keyModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-ic" id="keyModalIc"></div>
+      <h3 data-i18n="keyTitle"></h3>
+      <p data-i18n="keyText"></p>
+      <input id="keyInput" type="text" placeholder="AIza..." spellcheck="false">
+      <a class="key-help" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener" data-ext data-i18n="getKey"></a>
+      <div class="modal-actions">
+        <button class="btn ghost" id="keyCancel" type="button" data-i18n="cancel"></button>
+        <button class="btn primary" id="keySave" type="button" data-i18n="save"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="quotaModal" aria-hidden="true">
+    <div class="modal-box" id="quotaBox"></div>
+  </div>
+
+  <div class="contact" id="contact">
+    <div class="contact-card" id="contactCard" role="dialog"></div>
+    <button class="contact-fab" id="contactBtn" type="button"></button>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="locale.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
