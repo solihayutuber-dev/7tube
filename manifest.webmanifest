@@ -1,0 +1,11 @@
+{
+  "name": "7Tube — YouTube Analyzer",
+  "short_name": "7Tube",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090e",
+  "theme_color": "#08090e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
