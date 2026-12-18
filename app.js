@@ -979,9 +979,40 @@
             ${cs('calendar', 'c-orange', t('channelCreated'), esc(fmtDate(sn.publishedAt)), esc(fmtRel(sn.publishedAt)))}
             ${cs('globe', 'c-green', t('channelCountry'), country ? `<img class="flag" src="${flagUrl(country)}" alt="">${esc(countryName(country))}` : esc(t('notSpecified')), '')}
           </div>
+          ${channelExtra(c)}
         </div>
       </div>`;
+    const cd = $('#chDescText');
+    if (cd && cd.scrollHeight > cd.clientHeight + 10) { cd.classList.add('long'); $('#chDescToggle').hidden = false; }
     renderAnalytics();
+  }
+
+  // Kanal kalit so'zlari: 'bir "ikki so'z" uch' → ['bir', 'ikki so'z', 'uch']
+  function channelKeywords(c) {
+    const raw = (c.brandingSettings && c.brandingSettings.channel && c.brandingSettings.channel.keywords) || '';
+    const out = [];
+    raw.replace(/"([^"]+)"|(\S+)/g, (m, q, w) => { const k = (q || w).trim(); if (k && !out.includes(k)) out.push(k); return m; });
+    return out;
+  }
+
+  // Kanal tavsifi va teglari (brandingSettings allaqachon olingan — qo'shimcha limit sarflanmaydi)
+  function channelExtra(c) {
+    const desc = (c.snippet.description || '').trim();
+    const kw = channelKeywords(c);
+    return `<div class="ch-extra">
+      <div class="tags-title">${I.text}${esc(t('chDesc'))}</div>
+      ${desc ? `<div class="desc-text" id="chDescText">${formatDesc(desc)}</div>
+        <div class="ch-extra-btns">
+          <button class="btn ghost sm desc-toggle" id="chDescToggle" hidden>${esc(t('showMore'))}</button>
+          <button class="btn ghost sm" data-copy="${esc(desc)}">${I.copy}${esc(t('copyDesc'))}</button>
+        </div>` : `<div class="empty">${esc(t('noDesc'))}</div>`}
+      <div class="tags ch-tags">
+        <div class="tags-title">${I.tag}${esc(t('chTags'))} · ${kw.length}
+          ${kw.length ? `<button class="btn ghost sm" data-copy="${esc(kw.join(', '))}">${I.copy}${esc(t('copyTags'))}</button>` : ''}
+        </div>
+        ${kw.length ? kw.map(x => `<span class="tag">${esc(x)}</span>`).join('') : `<div class="empty">${esc(t('noChTags'))}</div>`}
+      </div>
+    </div>`;
   }
 
   function videoCard(v) {
@@ -1301,8 +1332,8 @@
         return;
       }
 
-      if (e.target.id === 'descToggle') {
-        const d = $('#descText');
+      if (e.target.id === 'descToggle' || e.target.id === 'chDescToggle') {
+        const d = $(e.target.id === 'descToggle' ? '#descText' : '#chDescText');
         const open = d.classList.toggle('open');
         e.target.textContent = t(open ? 'showLess' : 'showMore');
       }
